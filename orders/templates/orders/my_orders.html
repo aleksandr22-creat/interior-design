@@ -1,0 +1,36 @@
+{% extends 'orders/base.html' %}
+
+{% block title %}Мои заявки{% endblock %}
+
+{% block content %}
+<h1>Мои заявки</h1>
+
+<p><a href="{% url 'order_create' %}">Создать заявку</a></p>
+
+{% if orders %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>№</th>
+            <th>Помещение</th>
+            <th>Описание</th>
+            <th>Категория</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Удалить</th>
+        </tr>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.pk }}</td>
+                <td>{{ order.title }}</td>
+                <td>{{ order.description }}</td>
+                <td>{{ order.category.name|default:"—" }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td><a href="{% url 'order_delete' order.pk %}">Удалить</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>У вас пока нет заявок.</p>
+{% endif %}
+{% endblock %}

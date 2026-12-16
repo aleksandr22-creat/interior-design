@@ -1,0 +1,15 @@
+{% extends 'orders/base.html' %}
+
+{% block title %}Изменение категории{% endblock %}
+
+{% block content %}
+<h1>Изменение категории</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="name" value="{{ category.name }}">
+    <button type="submit">Сохранить</button>
+</form>
+
+<p><a href="{% url 'category_list' %}">Отмена</a></p>
+{% endblock %}

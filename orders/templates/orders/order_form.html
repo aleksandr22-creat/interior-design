@@ -1,0 +1,15 @@
+{% extends 'orders/base.html' %}
+
+{% block title %}Новая заявка{% endblock %}
+
+{% block content %}
+<h1>Заявка на разработку дизайна интерьера</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить заявку</button>
+</form>
+
+<p><a href="{% url 'my_orders' %}">Отмена</a></p>
+{% endblock %}

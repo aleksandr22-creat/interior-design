@@ -1,0 +1,24 @@
+{% extends 'orders/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1>Студия дизайна интерьера</h1>
+
+<p>
+    Оставьте заявку на разработку дизайна интерьера вашего помещения —
+    мы примем её в работу и сообщим о готовности.
+</p>
+
+{% if user.is_authenticated %}
+    <p>
+        <a href="{% url 'order_create' %}">Создать заявку</a> |
+        <a href="{% url 'my_orders' %}">Мои заявки</a>
+    </p>
+{% else %}
+    <p>
+        <a href="{% url 'login' %}">Войти</a> |
+        <a href="{% url 'register' %}">Регистрация</a>
+    </p>
+{% endif %}
+{% endblock %}

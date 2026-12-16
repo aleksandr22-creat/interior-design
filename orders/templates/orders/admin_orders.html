@@ -1,0 +1,40 @@
+{% extends 'orders/base.html' %}
+
+{% block title %}Все заявки{% endblock %}
+
+{% block content %}
+<h1>Все заявки</h1>
+
+{% if orders %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>№</th>
+            <th>Пользователь</th>
+            <th>Помещение</th>
+            <th>Описание</th>
+            <th>Категория</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th>Сменить статус</th>
+        </tr>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.pk }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.title }}</td>
+                <td>{{ order.description }}</td>
+                <td>{{ order.category.name|default:"—" }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'admin_order_status' order.pk %}?status=new">Новая</a> |
+                    <a href="{% url 'admin_order_status' order.pk %}?status=in_work">Принято в работу</a> |
+                    <a href="{% url 'admin_order_status' order.pk %}?status=done">Выполнено</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>Заявок нет.</p>
+{% endif %}
+{% endblock %}
