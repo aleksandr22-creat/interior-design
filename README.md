@@ -28,6 +28,8 @@
 
 ## Как запустить
 
+### На Windows (как делал я)
+
 ```powershell
 python manage.py migrate
 python seed.py            # создаст администратора и категории по умолчанию
@@ -35,6 +37,32 @@ python manage.py runserver 8001   # порт 8000 занят XAMPP
 ```
 
 Открыть в браузере: http://127.0.0.1:8001/
+
+### На Linux (техникум, PyCharm)
+
+```bash
+git clone https://github.com/aleksandr22-creat/interior-design.git
+cd interior-design
+python3 -m venv .venv          # своё окружение, чтобы не портить систему
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate       # создаёт таблицы в db.sqlite3
+python seed.py                 # администратор admin/admin12345 + категории
+python manage.py runserver
+```
+
+Открыть в браузере: http://127.0.0.1:8000/
+Если порт занят — `python manage.py runserver 8001`.
+
+**В PyCharm:**
+
+1. `File → Open` → папка проекта (или `Get from VCS` с адресом репозитория).
+2. При запросе интерпретатора выбрать `Add Interpreter → Virtualenv` (папка `.venv`).
+3. Включить поддержку Django: `Settings → Languages & Frameworks → Django` →
+   Django project root = папка проекта, Settings = `interior/settings.py`, Manage script = `manage.py`.
+4. Запуск: кнопка Run (в Professional-версии появится конфигурация Django Server;
+   в Community-версии запускать через терминал — `Alt+F12`, команда `python manage.py runserver`).
+
 
 ## Структура (всего 4 файла с кодом)
 
