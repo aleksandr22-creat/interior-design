@@ -6,11 +6,6 @@ from .forms import OrderForm, RegisterForm
 from .models import Category, Order
 
 
-def is_admin(user):
-    """Администратор — это пользователь с галочкой «Статус сотрудника»."""
-    return user.is_staff or user.is_superuser
-
-
 # ------------------------- Главная страница -------------------------
 def home(request):
     return render(request, 'orders/home.html')
@@ -64,7 +59,7 @@ def order_delete(request, pk):
 @login_required
 def admin_orders(request):
     """Список всех заявок."""
-    if not is_admin(request.user):
+    if not request.user.is_staff:
         return redirect('home')
     return render(request, 'orders/admin_orders.html', {'orders': Order.objects.all()})
 
@@ -72,7 +67,7 @@ def admin_orders(request):
 @login_required
 def admin_order_status(request, pk):
     """Смена статуса заявки на «Принято в работу» или «Выполнено»."""
-    if not is_admin(request.user):
+    if not request.user.is_staff:
         return redirect('home')
 
     order = get_object_or_404(Order, pk=pk)
@@ -86,7 +81,7 @@ def admin_order_status(request, pk):
 @login_required
 def category_list(request):
     """Управление категориями: показать список и добавить новую."""
-    if not is_admin(request.user):
+    if not request.user.is_staff:
         return redirect('home')
 
     if request.method == 'POST':                 # нажали «Добавить»
@@ -104,7 +99,7 @@ def category_list(request):
 @login_required
 def category_edit(request, pk):
     """Переименование категории."""
-    if not is_admin(request.user):
+    if not request.user.is_staff:
         return redirect('home')
 
     category = get_object_or_404(Category, pk=pk)
@@ -122,7 +117,7 @@ def category_edit(request, pk):
 @login_required
 def category_delete(request, pk):
     """Удаление категории."""
-    if not is_admin(request.user):
+    if not request.user.is_staff:
         return redirect('home')
 
     category = get_object_or_404(Category, pk=pk)
