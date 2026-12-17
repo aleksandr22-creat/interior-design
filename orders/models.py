@@ -2,7 +2,6 @@ from django.db import models
 
 
 class Category(models.Model):
-    """Категория заявки (например: Квартира, Офис, Дом)."""
     name = models.CharField('Название', max_length=100, unique=True)
 
     class Meta:
@@ -14,8 +13,6 @@ class Category(models.Model):
 
 
 class Order(models.Model):
-    """Заявка на разработку дизайна интерьера помещения."""
-
     STATUSES = [
         ('new', 'Новая'),
         ('in_work', 'Принято в работу'),

@@ -6,8 +6,6 @@ from .models import Order
 
 
 class RegisterForm(UserCreationForm):
-    """Форма регистрации: логин, имя, фамилия и пароль (ввести дважды)."""
-
     class Meta:
         model = User
         fields = ['username', 'first_name', 'last_name']
@@ -19,8 +17,6 @@ class RegisterForm(UserCreationForm):
 
 
 class OrderForm(forms.ModelForm):
-    """Форма создания заявки."""
-
     class Meta:
         model = Order
         fields = ['category', 'title', 'description']

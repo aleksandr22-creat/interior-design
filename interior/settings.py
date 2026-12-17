@@ -1,6 +1,3 @@
-"""
-Настройки проекта "Студия дизайна интерьера".
-"""
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -91,6 +88,5 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Куда перенаправлять после входа
 LOGIN_REDIRECT_URL = 'home'
 LOGIN_URL = 'login'
